@@ -43,19 +43,19 @@ enum class GeminiSpeedTier(
 ) {
     TURBO_INSTANT(
         label = "Hyper-Turbo",
-        modelId = "gemini-2.5-flash-lite",
+        modelId = "gemini-3.5-flash-lite",
         thinkingBudget = 0,
         description = "0ms thinking overhead, lowest latency streaming"
     ),
     BALANCED_FAST(
         label = "Fast Flash",
-        modelId = "gemini-2.5-flash",
+        modelId = "gemini-3.5-flash",
         thinkingBudget = 0,
         description = "High accuracy with instant first-token streaming"
     ),
     DEEP_NEURAL(
         label = "Deep Neural",
-        modelId = "gemini-2.5-flash",
+        modelId = "gemini-3.5-flash",
         thinkingBudget = 1024,
         description = "Multi-step reasoning for complex math & architecture"
     );

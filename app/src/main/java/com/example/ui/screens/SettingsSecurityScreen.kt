@@ -117,9 +117,10 @@ fun SettingsSecurityScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("DIRECT GEMINI API KEY ENGINE", style = MaterialTheme.typography.labelMedium, color = CyberCyan)
+                val isGeminiOnline by viewModel.isGeminiOnline.collectAsStateWithLifecycle()
                 StatusHudChip(
-                    label = if (hasActiveGeminiKey) "KEY ACTIVE" else "KEY NEEDED",
-                    color = if (hasActiveGeminiKey) EmeraldOnline else AmberWarning
+                    label = if (isGeminiOnline) "🟢 ONLINE (Gemini 3.5)" else "🔴 OFFLINE / KEY NEEDED",
+                    color = if (isGeminiOnline) EmeraldOnline else AmberWarning
                 )
             }
             Spacer(Modifier.height(6.dp))

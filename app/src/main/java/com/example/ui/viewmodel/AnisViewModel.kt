@@ -187,6 +187,9 @@ class AnisViewModel(
     private val _speedTier = MutableStateFlow(secureVault.getSelectedSpeedTier())
     val speedTier: StateFlow<GeminiSpeedTier> = _speedTier.asStateFlow()
 
+    private val _isGeminiOnline = MutableStateFlow(secureVault.hasActiveGeminiApiKey())
+    val isGeminiOnline: StateFlow<Boolean> = _isGeminiOnline.asStateFlow()
+
     private val _statusBanner = MutableStateFlow<String?>(null)
     val statusBanner: StateFlow<String?> = _statusBanner.asStateFlow()
 
@@ -977,9 +980,11 @@ class AnisViewModel(
             val res = brainRepo.testGeminiConnectivity()
             _geminiDoctorStatus.value = res.fold(
                 onSuccess = { msg ->
-                    UiState.Success("🟢 ONLINE & VERIFIED (Gemini 2.5 Flash Brain Active)\n$msg")
+                    _isGeminiOnline.value = true
+                    UiState.Success("🟢 ONLINE & VERIFIED (Gemini 3.5 Flash Brain Active)\n$msg")
                 },
                 onFailure = { err ->
+                    _isGeminiOnline.value = false
                     UiState.Error("🔴 Verification Failed: ${err.localizedMessage ?: "Invalid API key or network unreachable."}")
                 }
             )

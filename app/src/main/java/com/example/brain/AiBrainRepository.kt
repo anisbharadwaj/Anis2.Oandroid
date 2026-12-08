@@ -229,9 +229,6 @@ class AiBrainRepository(
                     put("generationConfig", JSONObject().apply {
                         put("temperature", if (mode == BrainTaskMode.CODING || mode == BrainTaskMode.SQL_REGEX) 0.25 else 0.7)
                         put("maxOutputTokens", if (mode == BrainTaskMode.TURBO) 512 else 2048)
-                        put("thinkingConfig", JSONObject().apply {
-                            put("thinkingBudget", thinkBudget)
-                        })
                     })
                 }
 
@@ -354,7 +351,6 @@ class AiBrainRepository(
                 })
             })
             put("generationConfig", JSONObject().apply {
-                put("thinkingConfig", JSONObject().apply { put("thinkingBudget", 0) })
             })
         }
 
@@ -393,7 +389,6 @@ class AiBrainRepository(
                 })
             })
             put("generationConfig", JSONObject().apply {
-                put("thinkingConfig", JSONObject().apply { put("thinkingBudget", 0) })
             })
         }
 
@@ -421,7 +416,6 @@ class AiBrainRepository(
                 })
                 put("generationConfig", JSONObject().apply {
                     put("maxOutputTokens", 24)
-                    put("thinkingConfig", JSONObject().apply { put("thinkingBudget", 0) })
                 })
             }
             val txt = executeSingleGenerateContent(modelId, apiKey, payload)
@@ -545,7 +539,7 @@ class AiBrainRepository(
     companion object {
         private const val TAG = "AiBrainRepo"
         private const val GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
-        private const val FALLBACK_MODEL = "gemini-2.5-flash-lite"
+        private const val FALLBACK_MODEL = "gemini-3.5-flash-lite"
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
     }
 }

@@ -52,6 +52,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.core.AnisThemeMode
 import com.example.core.UiState
+import com.example.ui.components.AnisMiniSidebarOverlay
 import com.example.ui.components.FloatingMiniAssistantOrb
 import com.example.ui.components.SensitiveActionConfirmDialog
 import com.example.ui.screens.AnisHomeScreen
@@ -236,16 +237,7 @@ private fun AnisShell(viewModel: AnisViewModel) {
                         }
 
                         if (floatingOrbEnabled && currentRoute != "holographic") {
-                            FloatingMiniAssistantOrb(
-                                isListening = isListening,
-                                isSpeaking = isSpeaking,
-                                onMicClick = { viewModel.startVoiceCommand() },
-                                onStopClick = { viewModel.stopVoiceAndSpeech() },
-                                onOpenHolo = { navigateTo("holographic") },
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(14.dp)
-                            )
+                            AnisMiniSidebarOverlay(viewModel = viewModel, onNavigate = navigateTo)
                         }
                     }
                 }
