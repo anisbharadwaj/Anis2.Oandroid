@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ANIS 2.0</string>
+    <string name="app_full_name">Advanced Neural Intelligence System</string>
+    <string name="app_tagline">Your Intelligence. Your World. Your ANIS.</string>
+    <string name="owner_name">Anis Bharadwaj</string>
+    <string name="accessibility_service_description">Optional screen-reading and user-triggered gesture navigation assistant for ANIS 2.0. Never captures passwords or sensitive fields.</string>
+    <string name="notification_listener_label">ANIS 2.0 Notification Reader</string>
+    <string name="auth_subtitle">Ultra-fast local Room persistence and direct Gemini API Key neural streaming.</string>
+    <string name="biometric_prompt_title">ANIS 2.0 Owner Verification</string>
+    <string name="biometric_prompt_subtitle">Verify identity for Anis Bharadwaj Command Center</string>
+</resources>

@@ -1,0 +1,8 @@
+{
+  "name": "ANIS 2.0",
+  "description": "Advanced Neural Intelligence System — ultra-fast multilingual AI assistant with direct Gemini API key streaming, 100+ local power tools, holographic HUD, CameraX gestures, and Room persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
